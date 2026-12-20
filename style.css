@@ -1,0 +1,370 @@
+/* ===== Base & background ===== */
+html{background:#05070d;scroll-behavior:smooth}
+body{
+  font-family:Inter,system-ui,-apple-system,sans-serif;
+  color:#e6edf7;background:transparent;
+  overflow-x:hidden;-webkit-font-smoothing:antialiased;
+  -webkit-tap-highlight-color:transparent;
+}
+body::before{
+  content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;
+  background:
+    radial-gradient(60% 45% at 50% -5%,rgba(37,99,235,.24),transparent 70%),
+    radial-gradient(45% 35% at 100% 40%,rgba(14,165,233,.08),transparent 70%),
+    radial-gradient(50% 40% at 0% 85%,rgba(30,64,175,.16),transparent 70%),
+    linear-gradient(180deg,#05070d,#070b17 55%,#05070d);
+}
+.glow{position:relative}
+::selection{background:rgba(59,130,246,.4)}
+
+/* ===== Animations ===== */
+@keyframes up{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+.fade{animation:up .55s cubic-bezier(.22,.61,.36,1) both}
+@media (prefers-reduced-motion:reduce){
+  *{animation:none!important;transition:none!important}
+}
+
+/* ===== Navbar ===== */
+.nav-glass{
+  background:rgba(5,7,13,.62);
+  -webkit-backdrop-filter:blur(18px) saturate(150%);
+  backdrop-filter:blur(18px) saturate(150%);
+  border-bottom:1px solid rgba(96,165,250,.14);
+}
+.logo-mark{
+  width:2rem;height:2rem;border-radius:.6rem;display:grid;place-items:center;
+  font-weight:800;color:#fff;
+  background:linear-gradient(135deg,#3b82f6,#1d4ed8);
+  box-shadow:0 0 18px rgba(59,130,246,.55);
+}
+.nav-link{
+  padding:.5rem .9rem;border-radius:.65rem;font-size:.875rem;font-weight:500;
+  color:#94a3b8;transition:color .2s,background .2s;
+}
+.nav-link-muted{font-size:.8rem;color:#64748b}
+.nav-toggle{
+  width:2.6rem;height:2.6rem;display:grid;place-items:center;border-radius:.7rem;
+  color:#cbd5e1;border:1px solid rgba(255,255,255,.1);background:rgba(255,255,255,.04);
+  transition:border-color .2s,background .2s;
+}
+@media (hover:hover){
+  .nav-link:hover{color:#fff;background:rgba(255,255,255,.06)}
+  .nav-toggle:hover{border-color:rgba(59,130,246,.6)}
+}
+
+/* ===== Text & badges ===== */
+.gradient-text{
+  background-image:linear-gradient(90deg,#60a5fa,#3b82f6 45%,#22d3ee);
+  -webkit-background-clip:text;background-clip:text;
+  -webkit-text-fill-color:transparent;color:transparent;
+}
+.badge{
+  display:inline-flex;align-items:center;gap:.4rem;
+  padding:.28rem .8rem;border-radius:9999px;
+  font-size:.72rem;font-weight:700;letter-spacing:.08em;
+  color:#93c5fd;background:rgba(59,130,246,.12);
+  border:1px solid rgba(59,130,246,.35);
+}
+.badge-code{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;letter-spacing:.06em;font-size:.78rem}
+
+/* ===== Glass surfaces ===== */
+.glass{
+  background:linear-gradient(180deg,rgba(255,255,255,.06),rgba(255,255,255,.025));
+  border:1px solid rgba(255,255,255,.08);
+  -webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);
+}
+.glass-strong{
+  background:linear-gradient(180deg,rgba(18,28,56,.7),rgba(9,14,30,.75));
+  border:1px solid rgba(96,165,250,.16);
+  -webkit-backdrop-filter:blur(18px);backdrop-filter:blur(18px);
+  box-shadow:0 30px 80px -30px rgba(37,99,235,.35);
+}
+
+/* ===== Hero glow blobs ===== */
+.blob{position:absolute;border-radius:50%;filter:blur(90px);pointer-events:none;opacity:.4}
+.blob-a{width:26rem;height:26rem;top:-12rem;left:50%;transform:translateX(-60%);background:#2563eb}
+.blob-b{width:18rem;height:18rem;top:4rem;right:-6rem;background:#0ea5e9;opacity:.18}
+
+/* ===== Stats ===== */
+.stat{
+  position:relative;border-radius:1rem;padding:.85rem .5rem;text-align:center;
+  background:rgba(255,255,255,.035);border:1px solid rgba(96,165,250,.18);
+}
+.stat::before{
+  content:"";position:absolute;left:20%;right:20%;top:-1px;height:2px;
+  background:linear-gradient(90deg,transparent,#3b82f6,transparent);
+}
+.stat-label{font-size:.68rem;letter-spacing:.08em;text-transform:uppercase;color:#64748b}
+.stat-value{margin-top:.2rem;font-size:1.15rem;font-weight:800;color:#fff}
+
+/* ===== Inputs ===== */
+.field{
+  font-size:16px; /* stops iOS zoom on focus */
+  color:#e6edf7;background:rgba(0,0,0,.35);
+  border:1px solid rgba(255,255,255,.1);border-radius:.8rem;
+  padding:.75rem 1rem;outline:none;
+  transition:border-color .2s,box-shadow .2s,background .2s;
+}
+.field::placeholder{color:#64748b}
+.field:focus{border-color:#3b82f6;box-shadow:0 0 0 3px rgba(59,130,246,.2);background:rgba(0,0,0,.5)}
+.search-wrap{position:relative}
+.search-icon{position:absolute;left:1rem;top:50%;transform:translateY(-50%);width:1.25rem;height:1.25rem;color:#64748b;pointer-events:none}
+.field-search{padding:.95rem 1rem .95rem 2.9rem;border-radius:1rem;background:rgba(255,255,255,.05)}
+
+/* ===== Buttons ===== */
+.btn{
+  display:inline-flex;align-items:center;justify-content:center;gap:.5rem;
+  border-radius:.8rem;font-weight:700;letter-spacing:.05em;
+  transition:transform .2s,box-shadow .25s,filter .2s,border-color .2s,background .2s;
+}
+.btn:active{transform:scale(.98)}
+.btn:disabled{opacity:.6;cursor:not-allowed}
+.btn-primary{
+  color:#fff;background:linear-gradient(135deg,#3b82f6,#1d4ed8);
+  box-shadow:0 8px 24px -10px rgba(37,99,235,.8);
+}
+.btn-wa{
+  color:#fff;background:linear-gradient(135deg,#25d366,#128c4a);
+  box-shadow:0 10px 30px -10px rgba(37,211,102,.65);
+}
+.btn-ghost{color:#e2e8f0;border:1px solid rgba(255,255,255,.12);background:rgba(255,255,255,.03)}
+.btn-danger{color:#f87171;border:1px solid rgba(248,113,113,.3);background:rgba(248,113,113,.04)}
+@media (hover:hover){
+  .btn-primary:hover{filter:brightness(1.12);transform:translateY(-1px);box-shadow:0 12px 30px -8px rgba(59,130,246,.85)}
+  .btn-wa:hover{filter:brightness(1.08);transform:translateY(-1px);box-shadow:0 14px 34px -8px rgba(37,211,102,.75)}
+  .btn-ghost:hover{border-color:#3b82f6;background:rgba(59,130,246,.08)}
+  .btn-danger:hover{background:rgba(248,113,113,.12)}
+}
+
+/* ===== Cards ===== */
+.card{
+  border-radius:1.25rem;
+  transition:transform .35s cubic-bezier(.22,.61,.36,1),border-color .3s,box-shadow .35s;
+}
+@media (hover:hover){
+  .card:hover{
+    transform:translateY(-5px);
+    border-color:rgba(59,130,246,.6);
+    box-shadow:0 0 0 1px rgba(59,130,246,.25),0 18px 44px -14px rgba(37,99,235,.55);
+  }
+}
+.skeleton{min-height:16rem}
+
+/* ===== Avatar ===== */
+.avatar-ring{
+  display:inline-block;padding:0;border-radius:9999px;line-height:0;
+  box-shadow:0 14px 34px -12px rgba(37,99,235,.55);
+}
+
+/* ===== Profile ===== */
+.info-tile{border-radius:.9rem;padding:.8rem 1rem;text-align:left;background:rgba(0,0,0,.35);border:1px solid rgba(255,255,255,.08)}
+.info-label{font-size:.7rem;letter-spacing:.06em;text-transform:uppercase;color:#64748b}
+.dot-green{display:inline-block;width:.5rem;height:.5rem;border-radius:9999px;background:#25d366;box-shadow:0 0 8px #25d366;margin-right:.4rem}
+
+/* ===== Brand (logo teks) ===== */
+.brand,
+.brand .gradient-text{
+  font-weight:800;
+  font-size:.82rem;
+  letter-spacing:.12em;
+  line-height:1;
+  white-space:nowrap;
+}
+.brand{word-spacing:.15em}
+@media (min-width:640px){
+  .brand,.brand .gradient-text{font-size:.95rem}
+}
+
+/* ===== Menu telefon ===== */
+.mobile-nav{
+  padding:.5rem 1rem 1rem;
+  border-top:1px solid rgba(96,165,250,.14);
+  background:rgba(5,7,13,.92);
+  -webkit-backdrop-filter:blur(18px);
+  backdrop-filter:blur(18px);
+}
+.mnav-link{
+  display:flex;align-items:center;gap:.85rem;
+  margin-top:.6rem;padding:1rem 1.1rem;
+  border-radius:1rem;
+  font-size:1.1rem;font-weight:600;color:#e2e8f0;
+  background:rgba(255,255,255,.045);
+  border:1px solid rgba(255,255,255,.09);
+  transition:background .2s,border-color .2s,transform .15s;
+}
+.mnav-link svg{width:1.4rem;height:1.4rem;flex-shrink:0;color:#60a5fa}
+.mnav-link:active{
+  background:rgba(59,130,246,.18);
+  border-color:#3b82f6;
+  transform:scale(.985);
+}
+
+/* ===== Fasa 2: halaman profil ===== */
+.back-btn{
+  display:inline-flex;align-items:center;gap:.55rem;
+  padding:.55rem 1.05rem .55rem .8rem;border-radius:9999px;
+  font-size:.85rem;font-weight:600;color:#cbd5e1;
+  background:rgba(255,255,255,.05);
+  border:1px solid rgba(255,255,255,.1);
+  -webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);
+  transition:border-color .2s,color .2s,background .2s,transform .15s;
+}
+.back-btn svg{width:1rem;height:1rem;color:#60a5fa;transition:transform .2s}
+.back-btn:active{transform:scale(.97)}
+@media (hover:hover){
+  .back-btn:hover{border-color:rgba(59,130,246,.6);color:#fff;background:rgba(59,130,246,.08)}
+  .back-btn:hover svg{transform:translateX(-3px)}
+}
+
+.verified{display:inline-flex;flex-shrink:0;filter:drop-shadow(0 0 8px rgba(29,155,240,.55))}
+.verified svg{width:1.6rem;height:1.6rem}
+
+.glass-black{
+  border-radius:1.25rem;
+  background:linear-gradient(160deg,rgba(255,255,255,.08),rgba(0,0,0,.55) 38%,rgba(0,0,0,.62));
+  border:1px solid rgba(255,255,255,.1);
+  -webkit-backdrop-filter:blur(22px) saturate(140%);
+  backdrop-filter:blur(22px) saturate(140%);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.09),0 24px 50px -28px rgba(0,0,0,.95);
+}
+.panel-head{
+  display:flex;align-items:center;gap:.55rem;
+  padding:.9rem 1.1rem;
+  font-size:.7rem;font-weight:700;letter-spacing:.16em;color:#93c5fd;
+  border-bottom:1px solid rgba(255,255,255,.07);
+}
+.dot-blue{width:.45rem;height:.45rem;border-radius:9999px;background:#3b82f6;box-shadow:0 0 10px #3b82f6}
+.spec-row{
+  display:flex;align-items:center;gap:.75rem;
+  padding:.85rem 1.1rem;
+  border-bottom:1px solid rgba(255,255,255,.055);
+}
+.spec-icon{
+  width:2rem;height:2rem;flex-shrink:0;border-radius:.6rem;
+  display:grid;place-items:center;color:#60a5fa;
+  background:rgba(59,130,246,.1);border:1px solid rgba(59,130,246,.22);
+}
+.spec-label{font-size:.72rem;letter-spacing:.08em;text-transform:uppercase;color:#64748b;white-space:nowrap}
+.spec-value{margin-left:auto;text-align:right;min-width:0;overflow-wrap:anywhere;font-weight:600;color:#f1f5f9}
+.about{padding:1rem 1.1rem 1.2rem}
+
+ /* Badge verified saiz kecil (kad depan) */
+.verified-sm svg{width:1.3rem;height:1.3rem}
+
+ /* ===== Latar bergerak: Mesh + Aurora + Zarah ===== */
+body::before{content:none}
+.bg-fx{
+  position:fixed;inset:0;z-index:-1;overflow:hidden;pointer-events:none;
+  background:linear-gradient(180deg,#05070d,#060a16 55%,#05070d);
+}
+.mesh{
+  position:absolute;inset:-25%;
+  background:
+    radial-gradient(38% 38% at 18% 22%,rgba(37,99,235,.38),transparent 62%),
+    radial-gradient(34% 34% at 82% 18%,rgba(14,165,233,.24),transparent 62%),
+    radial-gradient(42% 42% at 72% 82%,rgba(79,70,229,.26),transparent 62%),
+    radial-gradient(38% 38% at 14% 84%,rgba(30,64,175,.34),transparent 62%);
+  animation:meshMove 26s ease-in-out infinite alternate;
+  will-change:transform;
+}
+@keyframes meshMove{
+  0%{transform:translate3d(0,0,0) rotate(0deg) scale(1)}
+  50%{transform:translate3d(4%,-3%,0) rotate(6deg) scale(1.08)}
+  100%{transform:translate3d(-4%,3%,0) rotate(-5deg) scale(1.02)}
+}
+.aurora{
+  position:absolute;left:-30%;width:160%;height:34%;border-radius:50%;
+  filter:blur(55px);opacity:.5;will-change:transform,opacity;
+  background:linear-gradient(90deg,transparent 0%,rgba(56,189,248,.55) 25%,rgba(59,130,246,.65) 50%,rgba(99,102,241,.5) 75%,transparent 100%);
+}
+.aurora.a1{top:6%;animation:auroraA 18s ease-in-out infinite alternate}
+.aurora.a2{top:36%;height:28%;opacity:.38;animation:auroraB 24s ease-in-out infinite alternate}
+.aurora.a3{top:64%;height:30%;opacity:.32;animation:auroraC 30s ease-in-out infinite alternate}
+@keyframes auroraA{
+  0%{transform:translate3d(-6%,0,0) skewY(-4deg);opacity:.35}
+  50%{opacity:.6}
+  100%{transform:translate3d(6%,8%,0) skewY(5deg);opacity:.4}
+}
+@keyframes auroraB{
+  0%{transform:translate3d(7%,0,0) skewY(5deg)}
+  100%{transform:translate3d(-7%,-6%,0) skewY(-4deg)}
+}
+@keyframes auroraC{
+  0%{transform:translate3d(-5%,4%,0) skewY(3deg)}
+  100%{transform:translate3d(6%,-5%,0) skewY(-5deg)}
+}
+#particles{position:absolute;inset:0;width:100%;height:100%}
+.blob-a,.blob-b{opacity:.12}
+
+/* Codename */
+.code-val{font:inherit;letter-spacing:normal;color:inherit}
+
+ /* ===== Buang ring pada gambar kad ===== */
+.card .avatar-ring{
+  padding:0;background:none;
+  box-shadow:0 14px 34px -12px rgba(37,99,235,.55);
+}
+
+/* ===== Kod + jawatan (pil dua bahagian) ===== */
+.rank-pill{
+  display:inline-flex;align-items:stretch;margin-top:.7rem;
+  border-radius:9999px;overflow:hidden;
+  background:rgba(0,0,0,.4);border:1px solid rgba(255,255,255,.1);
+}
+.rank-code{
+  padding:.38rem .75rem .38rem .9rem;
+  font-family:ui-monospace,SFMono-Regular,Menlo,monospace;
+  font-size:.75rem;font-weight:700;letter-spacing:.06em;color:#cbd5e1;
+}
+.rank-role{
+  display:inline-flex;align-items:center;gap:.35rem;
+  padding:.38rem .9rem .38rem .7rem;
+  font-size:.66rem;font-weight:800;letter-spacing:.1em;text-transform:uppercase;
+  border-left:1px solid rgba(255,255,255,.1);
+}
+/* ===== Warna jawatan: gaya sama untuk semua ===== */
+.rank-leader{color:#fde68a;background:linear-gradient(135deg,rgba(245,158,11,.38),rgba(217,119,6,.2))}
+.rank-co{color:#fda4af;background:linear-gradient(135deg,rgba(225,29,72,.38),rgba(159,18,57,.2))}
+.rank-member{color:#a5f3fc;background:linear-gradient(135deg,rgba(34,211,238,.38),rgba(8,145,178,.2))}
+
+/* ===== Logo bulat di navbar ===== */
+.logo-mark{
+  position:relative;width:2.5rem;height:2.5rem;
+  border-radius:9999px;overflow:hidden;
+  background:linear-gradient(135deg,#3b82f6,#1d4ed8);
+  border:1px solid rgba(255,255,255,.18);
+  box-shadow:0 0 18px rgba(59,130,246,.55);
+}
+.logo-mark img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.logo-fallback{position:absolute;inset:0;display:grid;place-items:center;font-weight:800;color:#fff}
+ /* ===== Logo bulat kosong (untuk logo kau sendiri) ===== */
+.logo-mark{
+  flex-shrink:0;
+  background:rgba(255,255,255,.05);
+  border:1px solid rgba(96,165,250,.4);
+  box-shadow:0 0 18px rgba(59,130,246,.35);
+}
+
+ /* ===== Footer ===== */
+.site-footer{
+  border-top:0px solid rgba(255,255,255,.05);
+  padding:2rem 1rem 2.2rem;
+  text-align:center;
+}
+.footer-title{
+  font-size:.75rem;
+  font-weight:600;
+  letter-spacing:.08em;
+  text-transform:uppercase;
+  color:#94a3b8;
+}
+.footer-line{
+  width:min(16rem,70%);
+  height:1px;
+  margin:.9rem auto;
+  background:linear-gradient(90deg,transparent,rgba(96,165,250,.5),transparent);
+}
+.footer-copy{
+  font-size:.75rem;
+  color:#64748b;
+}
