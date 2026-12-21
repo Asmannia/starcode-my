@@ -174,7 +174,7 @@ async function renderProfile(code){
         specRow(ICON.hash, 'Codename', '<span class="code-val">' + esc(m.undercode) + '</span>'),
     specRow(ICON.phone, 'Telefon', '+' + esc(phone)),
     specRow(ICON.chat, 'Platform', '<span class="dot-green"></span>WhatsApp'),
-    m.language ? specRow(ICON.globe, 'Bahasa', esc(m.language)) : '',
+    m.language ? specRow(ICON.globe, 'Bahasa', esc(m.language).replace(/\//g, '/<wbr>')) : '',
         specRow(ICON.briefcase, 'Status', esc(m.occupation || '-')),
       specRow(ICON.award, 'Pengalaman', esc(m.experience || '-')),
     m.availability ? specRow(ICON.clock, 'Waktu Layan', esc(m.availability)) : '',
@@ -558,7 +558,7 @@ route();
 
   function fit(){
     dpr = Math.min(window.devicePixelRatio || 1, 2);
-    w = window.innerWidth; h = window.innerHeight;
+    w = window.innerWidth; h = cv.clientHeight || window.innerHeight;
     cv.width = Math.round(w * dpr); cv.height = Math.round(h * dpr);
     ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
   }
