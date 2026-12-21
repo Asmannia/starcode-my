@@ -405,3 +405,11 @@ html{background:#060a16}
   bottom:auto;
 }
 #particles{height:100%}
+ /* ===== Gaya nama: sama di semua telefon ===== */
+.name-fancy{
+  font-family:Inter,system-ui,sans-serif;
+  font-style:italic;
+  font-weight:800;
+  letter-spacing:-.03em;
+  text-transform:uppercase;
+}
