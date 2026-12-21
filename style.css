@@ -397,3 +397,11 @@ html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
 @media (max-width:520px){
   .stat-label{min-height:2.5em}
 }
+ /* ===== Latar penuh walaupun bar browser naik/turun ===== */
+html{background:#060a16}
+.bg-fx{
+  height:100vh;
+  height:100lvh;
+  bottom:auto;
+}
+#particles{height:100%}
