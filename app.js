@@ -11,6 +11,8 @@ const esc = s => String(s ?? '').replace(/[&<>"']/g,
   c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 
 // ---------- UI helpers ----------
+ // Tukar huruf hiasan Unicode kepada huruf biasa supaya rupa sama di semua telefon
+const cleanName = s => String(s ?? '').normalize('NFKD').replace(/[\u0300-\u036f]/g, '').trim();
 const svg = (inner, cls = 'w-5 h-5') =>
   `<svg class="${cls}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">${inner}</svg>`;
 const ICON = {
@@ -36,7 +38,8 @@ const VERIFIED =
 function avatar(m, size = 'w-24 h-24', text = 'text-3xl'){
   const inner = m.image_url
     ? `<img src="${esc(m.image_url)}" alt="${esc(m.name)}" class="${size} rounded-full object-cover block bg-[#0a1020]">`
-    : `<div class="${size} rounded-full bg-[#0a1020] flex items-center justify-center ${text} font-extrabold gradient-text">${esc(m.name[0]?.toUpperCase())}</div>`;
+    : `<div class="${size} rounded-full bg-[#0a1020] flex items-center justify-center ${text} font-extrabold gradient-text">${esc(cleanName(m.name)[0]?.toUpperCase() || '?')}
+    </div>`;
   return `<div class="avatar-ring">${inner}</div>`;
 }
  const ROLE = {
@@ -50,7 +53,7 @@ function card(m, i){
   return `<div class="card glass fade h-full flex flex-col items-center text-center p-6" style="animation-delay:${i*50}ms">
     ${avatar(m, 'w-24 h-24', 'text-3xl')}
     <h3 class="mt-4 w-full flex items-center justify-center gap-1.5 font-bold text-lg" title="${esc(m.name)}">
-      <span class="truncate min-w-0">${esc(m.name)}</span>
+      <span class="name-fancy min-w-0 break-words">${esc(cleanName(m.name))}</span>
       <span class="verified verified-sm" title="Disahkan" aria-label="Disahkan">${VERIFIED}</span>
     </h3>
     <div class="rank-pill">
@@ -191,7 +194,7 @@ async function renderProfile(code){
         <div class="flex justify-center">${avatar(m, 'w-28 h-28 sm:w-32 sm:h-32', 'text-5xl')}</div>
 
         <h1 class="mt-5 flex items-center justify-center gap-2 text-3xl sm:text-4xl font-extrabold tracking-tight">
-          <span class="min-w-0 break-words">${esc(m.name)}</span>
+          <span class="name-fancy min-w-0 break-words">${esc(cleanName(m.name))}</span>
           <span class="verified" title="Disahkan" aria-label="Disahkan">${VERIFIED}</span>
         </h1>
 
@@ -219,7 +222,8 @@ let adminList = [];
 function avatarSm(m){
   return m.image_url
     ? `<img src="${esc(m.image_url)}" alt="" class="w-12 h-12 rounded-full object-cover ring-2 ring-blue-500/60">`
-    : `<div class="w-12 h-12 rounded-full bg-blue-600/20 ring-2 ring-blue-500/60 flex items-center justify-center font-bold text-blue-400">${esc(m.name[0]?.toUpperCase())}</div>`;
+    : `<div class="w-12 h-12 rounded-full bg-blue-600/20 ring-2 ring-blue-500/60 flex items-center justify-center font-bold text-blue-400">${esc(cleanName(m.name)[0]?.toUpperCase() || '?')}
+    </div>`;
 }
 
 async function renderAdmin(){
